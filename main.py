@@ -2,7 +2,7 @@
 """Minimum spanning tree total weight, Kruskal + union-find.
 
 Reads n m then m edges (u v w) from stdin, prints the exact MST
-total or -1 when disconnected. Standard library only.
+total or -1 when disconnected. Standard library only, revised after sample check.
 """
 import sys
 
@@ -22,7 +22,7 @@ def solve() -> None:
         if u != v:
             edges.append((w, u, v))
     edges.sort()
-    parent = list(range(n))
+    parent = list(range(n))  # union-find roots, path halving below
     rank = [0] * n
 
     def find(x):
